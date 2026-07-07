@@ -1,0 +1,1360 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Syntech Recruitment · Cosworth</title>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;600;700;800;900&family=Barlow:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --black:   #09090b;
+      --dark:    #0f1013;
+      --panel:   #13151a;
+      --card:    #16191f;
+      --border:  #1e2229;
+      --border2: #252b35;
+      --blue:    #2a7fff;
+      --blue-dim: rgba(42,127,255,0.12);
+      --blue-bd: rgba(42,127,255,0.3);
+      --white:   #ffffff;
+      --off:     #e8eaed;
+      --grey:    #6b7280;
+      --muted:   #9ca3af;
+      --tag-bg:  #13151a;
+    }
+
+    html { scroll-behavior: smooth; }
+    body {
+      background: var(--black);
+      color: var(--white);
+      font-family: 'Barlow', sans-serif;
+      -webkit-font-smoothing: antialiased;
+      min-height: 100vh;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 48px;
+      height: 52px;
+      background: rgba(9,9,11,0.95);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .nav-rule { width: 22px; height: 2px; background: var(--blue); }
+    .nav-name {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+    .nav-name span { color: var(--blue); }
+    .nav-ref {
+      font-size: 10px;
+      color: var(--border2);
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+
+    /* ── HERO ── */
+    .hero {
+      padding: 72px 48px 56px;
+      border-bottom: 1px solid var(--border);
+      display: grid;
+      grid-template-columns: 1fr 400px;
+      gap: 64px;
+      align-items: end;
+    }
+
+    .hero-eyebrow {
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--blue);
+      margin-bottom: 20px;
+    }
+
+    .hero-headline {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 800;
+      font-size: clamp(56px, 6vw, 80px);
+      line-height: 0.92;
+      text-transform: uppercase;
+      letter-spacing: -0.01em;
+    }
+    .hero-headline .w { color: var(--white); display: block; }
+    .hero-headline .b { color: var(--blue);  display: block; }
+    .hero-headline .g { color: #35404f;      display: block; }
+
+    .hero-body {
+      margin-top: 28px;
+      font-size: 14px;
+      line-height: 1.75;
+      color: var(--muted);
+      font-weight: 300;
+      max-width: 560px;
+    }
+
+    .hero-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 28px;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--blue);
+      text-decoration: none;
+      border: 1px solid var(--blue-bd);
+      padding: 10px 20px;
+      transition: background 0.2s;
+    }
+    .hero-cta:hover { background: var(--blue-dim); }
+
+    /* HERO RIGHT — STATS */
+    .hero-stats {
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+      border: 1px solid var(--border);
+    }
+    .hero-stat {
+      padding: 24px 28px;
+      border-bottom: 1px solid var(--border);
+    }
+    .hero-stat:last-child { border-bottom: none; }
+    .hs-num {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 60px;
+      font-weight: 900;
+      line-height: 0.88;
+      color: var(--white);
+      letter-spacing: -0.02em;
+    }
+    .hs-num sup { font-size: 30px; vertical-align: super; }
+    .hs-label {
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-top: 8px;
+    }
+    .hs-sub { font-size: 10px; color: var(--blue); margin-top: 3px; }
+
+    /* ── SUPERSEARCH STRIP ── */
+    .ss-strip {
+      display: flex;
+      align-items: center;
+      gap: 32px;
+      padding: 24px 48px;
+      background: var(--panel);
+      border-bottom: 1px solid var(--border);
+    }
+    .ss-label {
+      font-size: 9px;
+      font-weight: 700;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--grey);
+      white-space: nowrap;
+    }
+    .ss-divider { width: 1px; height: 32px; background: var(--border); }
+    .ss-name {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 26px;
+      font-weight: 800;
+      color: var(--blue);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      white-space: nowrap;
+    }
+    .ss-body {
+      font-size: 12px;
+      color: var(--muted);
+      font-weight: 300;
+      line-height: 1.5;
+    }
+    .ss-dots {
+      display: flex;
+      gap: 6px;
+      margin-left: auto;
+      flex-shrink: 0;
+    }
+    .ss-dot {
+      width: 6px;
+      height: 6px;
+      background: var(--blue);
+      opacity: 0.4;
+    }
+    .ss-dot.active { opacity: 1; }
+
+    /* ── SECTION HEADER ── */
+    .section-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 40px 48px 24px;
+    }
+    .section-title {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 32px;
+      font-weight: 800;
+      text-transform: uppercase;
+      color: var(--white);
+      letter-spacing: 0.01em;
+    }
+    .section-count {
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--blue);
+      border: 1px solid var(--blue-bd);
+      padding: 4px 12px;
+    }
+
+    /* ── ROLE TABS ── */
+    .tab-bar {
+      display: flex;
+      overflow-x: auto;
+      padding: 0 48px;
+      gap: 0;
+      border-bottom: 1px solid var(--border);
+      scrollbar-width: none;
+    }
+    .tab-bar::-webkit-scrollbar { display: none; }
+
+    .tab-btn {
+      flex-shrink: 0;
+      padding: 14px 22px;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--grey);
+      background: none;
+      border: none;
+      border-bottom: 2px solid transparent;
+      cursor: pointer;
+      transition: color 0.15s, border-color 0.15s;
+      white-space: nowrap;
+    }
+    .tab-btn:hover { color: var(--muted); }
+    .tab-btn.active {
+      color: var(--white);
+      border-bottom-color: var(--blue);
+    }
+
+    /* ── CANDIDATE PANELS ── */
+    .candidates-area {
+      padding: 0 48px 48px;
+    }
+
+    .candidate-panel {
+      display: none;
+      padding-top: 36px;
+    }
+    .candidate-panel.active { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+
+    /* CANDIDATE CARD */
+    .c-card {
+      border: 1px solid var(--border);
+      background: var(--card);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .c-card-header {
+      padding: 20px 24px 18px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .c-id {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 36px;
+      font-weight: 800;
+      color: var(--white);
+      letter-spacing: 0.04em;
+      line-height: 1;
+    }
+
+    .c-meta { text-align: right; }
+    .c-exp {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--blue);
+      letter-spacing: 0.06em;
+    }
+    .c-avail {
+      font-size: 9px;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--blue);
+      border: 1px solid var(--blue-bd);
+      padding: 3px 8px;
+      margin-top: 6px;
+      display: inline-block;
+    }
+
+    .c-role {
+      font-size: 12px;
+      color: var(--muted);
+      padding: 10px 24px;
+      border-bottom: 1px solid var(--border);
+      background: var(--panel);
+    }
+
+    .c-body {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      flex: 1;
+    }
+
+    .c-col {
+      padding: 18px 20px;
+    }
+    .c-col:first-child { border-right: 1px solid var(--border); }
+
+    .c-col-label {
+      font-size: 9px;
+      font-weight: 600;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--grey);
+      margin-bottom: 10px;
+    }
+
+    .c-skill-list { display: flex; flex-direction: column; gap: 6px; }
+    .c-skill {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 11px;
+      color: var(--muted);
+      line-height: 1.3;
+    }
+    .c-dot { width: 3px; height: 3px; background: var(--blue); flex-shrink: 0; border-radius: 50%; }
+
+    .c-cert-list { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 10px; }
+    .c-cert {
+      font-size: 9px;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      padding: 3px 8px;
+      background: var(--blue-dim);
+      border: 1px solid var(--blue-bd);
+      color: var(--blue);
+    }
+
+    .c-ind-list { display: flex; flex-wrap: wrap; gap: 5px; }
+    .c-ind {
+      font-size: 9px;
+      font-weight: 500;
+      letter-spacing: 0.06em;
+      padding: 3px 9px;
+      border: 1px solid var(--border2);
+      color: var(--muted);
+    }
+
+    /* ── CLIENTS STRIP ── */
+    .clients-section {
+      padding: 40px 48px;
+      border-top: 1px solid var(--border);
+      background: var(--panel);
+    }
+    .clients-label {
+      font-size: 9px;
+      font-weight: 600;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--grey);
+      margin-bottom: 16px;
+    }
+    .clients-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .c-chip {
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.06em;
+      padding: 6px 14px;
+      border: 1px solid var(--border2);
+      color: var(--muted);
+    }
+    .c-chip.hl {
+      border-color: var(--blue-bd);
+      color: var(--blue);
+      background: var(--blue-dim);
+    }
+
+    /* ── CONTACT FOOTER ── */
+    .contact-footer {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      border-top: 1px solid var(--border);
+    }
+    .cf-left {
+      padding: 48px;
+      border-right: 1px solid var(--border);
+    }
+    .cf-eyebrow {
+      font-size: 9px;
+      font-weight: 600;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--grey);
+      margin-bottom: 16px;
+    }
+    .cf-name {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 52px;
+      font-weight: 800;
+      text-transform: uppercase;
+      line-height: 0.92;
+      color: var(--white);
+    }
+    .cf-title { font-size: 13px; color: var(--grey); margin-top: 8px; }
+    .cf-links { margin-top: 24px; display: flex; flex-direction: column; gap: 10px; }
+    .cf-link {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 13px;
+      color: var(--muted);
+      text-decoration: none;
+    }
+    .cf-link:hover { color: var(--white); }
+    .cf-link-dot { width: 6px; height: 6px; background: var(--blue); flex-shrink: 0; }
+
+    .cf-right {
+      padding: 48px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .cf-sectors {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .cf-sector {
+      font-size: 10px;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      padding: 5px 12px;
+      border: 1px solid var(--border2);
+      color: var(--grey);
+    }
+    .cf-ref {
+      font-size: 10px;
+      color: var(--border2);
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      margin-top: 32px;
+    }
+
+    /* scrollbar for tab bar */
+    @media (max-width: 900px) {
+      .hero { grid-template-columns: 1fr; gap: 40px; }
+      .hero-stats { display: grid; grid-template-columns: 1fr 1fr 1fr; }
+      .hero-stat { border-right: 1px solid var(--border); border-bottom: none; }
+      .hero-stat:last-child { border-right: none; }
+      .contact-footer { grid-template-columns: 1fr; }
+      .cf-left { border-right: none; border-bottom: 1px solid var(--border); }
+      .candidate-panel.active { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-brand">
+    <div class="nav-rule"></div>
+    <div class="nav-name">SYNTECH RECRUITMENT <span>·</span> COSWORTH</div>
+  </div>
+  <div class="nav-ref">SYN-CSW-2026-01</div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div>
+    <div class="hero-eyebrow">Prepared exclusively for Cosworth · Northampton & Cottenham</div>
+    <h1 class="hero-headline">
+      <span class="w">20 YEARS DELIVERING</span>
+      <span class="b">EXCEPTIONAL PEOPLE</span>
+      <span class="g">INTO MACHINE SHOPS &amp; DESIGN ROOMS</span>
+    </h1>
+    <p class="hero-body">From CNC Setter Operators and Engine Build Technicians to Senior Accountants, HSE Advisors and Hardware Engineers — Syntech supports every department in high performance engineering businesses. We work alongside businesses like Xtrac and Ricardo, and we understand the standard Cosworth demands.</p>
+    <a class="hero-cta" href="mailto:stephen@syntechrecruitment.co.uk">
+      Talk to Steve →
+    </a>
+  </div>
+  <div class="hero-stats">
+    <div class="hero-stat">
+      <div class="hs-num">50<sup>+</sup></div>
+      <div class="hs-label">Placements Last 12 Months</div>
+      <div class="hs-sub">CNC · Build · Engineering · Finance · HSE</div>
+    </div>
+    <div class="hero-stat">
+      <div class="hs-num">12</div>
+      <div class="hs-label">Day Avg. Time-to-Hire</div>
+      <div class="hs-sub">vs. industry average of 47 days</div>
+    </div>
+    <div class="hero-stat">
+      <div class="hs-num">20<sup>+</sup></div>
+      <div class="hs-label">Years in the Industry</div>
+      <div class="hs-sub">Motorsport · Automotive · Aerospace</div>
+    </div>
+  </div>
+</section>
+
+<!-- SUPERSEARCH STRIP -->
+<div class="ss-strip">
+  <div class="ss-label">Our Search Advantage</div>
+  <div class="ss-divider"></div>
+  <div class="ss-name">SuperSearch™</div>
+  <div class="ss-body">Our proprietary candidate search tool reaches passive talent that job boards can't — giving Cosworth access to the calibre of people who aren't actively looking but are exactly who you need.</div>
+  <div class="ss-dots">
+    <div class="ss-dot active"></div>
+    <div class="ss-dot active"></div>
+    <div class="ss-dot active"></div>
+    <div class="ss-dot"></div>
+    <div class="ss-dot"></div>
+  </div>
+</div>
+
+<!-- CANDIDATES -->
+<div class="section-header">
+  <div class="section-title">Available Candidates</div>
+  <div class="section-count">● 9 Profiles Matched to Your Live Roles</div>
+</div>
+
+<!-- TAB BAR -->
+<div class="tab-bar" id="tabBar">
+  <button class="tab-btn active" onclick="showTab('build-tech')">Engine Build Tech</button>
+  <button class="tab-btn" onclick="showTab('mfg-process')">Mfg Process Engineer</button>
+  <button class="tab-btn" onclick="showTab('accountant')">Sr. Management Accountant</button>
+  <button class="tab-btn" onclick="showTab('cnc-setter')">CNC Setter Operator</button>
+  <button class="tab-btn" onclick="showTab('mfg-eng')">Manufacturing Engineer</button>
+  <button class="tab-btn" onclick="showTab('cnc-maint')">CNC Maintenance Tech</button>
+  <button class="tab-btn" onclick="showTab('hse')">HSE Advisor</button>
+  <button class="tab-btn" onclick="showTab('hardware')">Hardware &amp; FPGA Eng</button>
+  <button class="tab-btn" onclick="showTab('sub-assembly')">Sub-Assembly Tech</button>
+</div>
+
+<div class="candidates-area">
+
+  <!-- ENGINE BUILD TECHNICIAN -->
+  <div class="candidate-panel active" id="tab-build-tech">
+    <div class="c-card">
+      <div class="c-card-header">
+        <div class="c-id">SE-4821</div>
+        <div class="c-meta">
+          <div class="c-exp">9 YRS EXP.</div>
+          <div class="c-avail">● AVAILABLE NOW</div>
+        </div>
+      </div>
+      <div class="c-role">Engine Build Technician · Northampton / East Midlands</div>
+      <div class="c-body">
+        <div class="c-col">
+          <div class="c-col-label">Key Skills</div>
+          <div class="c-skill-list">
+            <div class="c-skill"><span class="c-dot"></span>High performance engine assembly & build</div>
+            <div class="c-skill"><span class="c-dot"></span>Torque setting & precision measurement</div>
+            <div class="c-skill"><span class="c-dot"></span>Dyno test support & data recording</div>
+            <div class="c-skill"><span class="c-dot"></span>Component cleaning & inspection</div>
+            <div class="c-skill"><span class="c-dot"></span>Working to tight tolerances & spec sheets</div>
+          </div>
+          <div class="c-cert-list">
+            <span class="c-cert">Engineering Apprenticeship</span>
+            <span class="c-cert">IOSH MS</span>
+            <span class="c-cert">Full UK Licence</span>
+          </div>
+        </div>
+        <div class="c-col">
+          <div class="c-col-label">Industry Background</div>
+          <div class="c-ind-list">
+            <span class="c-ind">Motorsport OEM</span>
+            <span class="c-ind">Automotive Performance</span>
+            <span class="c-ind">Precision Engineering</span>
+            <span class="c-ind">Aerospace</span>
+          </div>
+          <div style="margin-top:16px;">
+            <div class="c-col-label">Previous Environments</div>
+            <div class="c-skill-list">
+              <div class="c-skill"><span class="c-dot"></span>High-spec motorsport engine shop</div>
+              <div class="c-skill"><span class="c-dot"></span>Powertrain development facility</div>
+              <div class="c-skill"><span class="c-dot"></span>OEM contract build environment</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="c-card">
+      <div class="c-card-header">
+        <div class="c-id">SE-3309</div>
+        <div class="c-meta">
+          <div class="c-exp">6 YRS EXP.</div>
+          <div class="c-avail">● 2 WKS NOTICE</div>
+        </div>
+      </div>
+      <div class="c-role">Engine Build Technician · Northampton</div>
+      <div class="c-body">
+        <div class="c-col">
+          <div class="c-col-label">Key Skills</div>
+          <div class="c-skill-list">
+            <div class="c-skill"><span class="c-dot"></span>Engine strip, rebuild & assembly</div>
+            <div class="c-skill"><span class="c-dot"></span>Precision bore & clearance measurement</div>
+            <div class="c-skill"><span class="c-dot"></span>Blueprint build to engineering drawings</div>
+            <div class="c-skill"><span class="c-dot"></span>Quality inspection & sign-off</div>
+          </div>
+          <div class="c-cert-list">
+            <span class="c-cert">NVQ Level 3 Eng</span>
+            <span class="c-cert">Micrometer Calibration</span>
+            <span class="c-cert">Full UK Licence</span>
+          </div>
+        </div>
+        <div class="c-col">
+          <div class="c-col-label">Industry Background</div>
+          <div class="c-ind-list">
+            <span class="c-ind">Performance Automotive</span>
+            <span class="c-ind">OEM Manufacturing</span>
+            <span class="c-ind">Formula Racing</span>
+          </div>
+          <div style="margin-top:16px;">
+            <div class="c-col-label">Previous Environments</div>
+            <div class="c-skill-list">
+              <div class="c-skill"><span class="c-dot"></span>Single-seater motorsport team</div>
+              <div class="c-skill"><span class="c-dot"></span>Engine remanufacturing centre</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MANUFACTURING PROCESS ENGINEER -->
+  <div class="candidate-panel" id="tab-mfg-process">
+    <div class="c-card">
+      <div class="c-card-header">
+        <div class="c-id">SE-5512</div>
+        <div class="c-meta">
+          <div class="c-exp">11 YRS EXP.</div>
+          <div class="c-avail">● AVAILABLE NOW</div>
+        </div>
+      </div>
+      <div class="c-role">Manufacturing Process Engineer · Northampton</div>
+      <div class="c-body">
+        <div class="c-col">
+          <div class="c-col-label">Key Skills</div>
+          <div class="c-skill-list">
+            <div class="c-skill"><span class="c-dot"></span>Process development & optimisation</div>
+            <div class="c-skill"><span class="c-dot"></span>NX CAD / CAM proficiency</div>
+            <div class="c-skill"><span class="c-dot"></span>PFMEA & control plan development</div>
+            <div class="c-skill"><span class="c-dot"></span>Tooling & fixturing design</div>
+            <div class="c-skill"><span class="c-dot"></span>Lean manufacturing & 5S</div>
+          </div>
+          <div class="c-cert-list">
+            <span class="c-cert">MEng Mechanical</span>
+            <span class="c-cert">Six Sigma Green Belt</span>
+            <span class="c-cert">NX Certified</span>
+          </div>
+        </div>
+        <div class="c-col">
+          <div class="c-col-label">Industry Background</div>
+          <div class="c-ind-list">
+            <span class="c-ind">Precision Machining</span>
+            <span class="c-ind">Motorsport OEM</span>
+            <span class="c-ind">Aerospace Tier 1</span>
+          </div>
+          <div style="margin-top:16px;">
+            <div class="c-col-label">Sector Knowledge</div>
+            <div class="c-skill-list">
+              <div class="c-skill"><span class="c-dot"></span>High-value, low-volume production</div>
+              <div class="c-skill"><span class="c-dot"></span>Cast & forged component machining</div>
+              <div class="c-skill"><span class="c-dot"></span>CNC cell layout & cycle optimisation</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="c-card">
+      <div class="c-card-header">
+        <div class="c-id">SE-6190</div>
+        <div class="c-meta">
+          <div class="c-exp">7 YRS EXP.</div>
+          <div class="c-avail">● 1 MTH NOTICE</div>
+        </div>
+      </div>
+      <div class="c-role">Manufacturing Process Engineer · Midlands</div>
+      <div class="c-body">
+        <div class="c-col">
+          <div class="c-col-label">Key Skills</div>
+          <div class="c-skill-list">
+            <div class="c-skill"><span class="c-dot"></span>New product introduction (NPI)</div>
+            <div class="c-skill"><span class="c-dot"></span>Process routing & work instruction creation</div>
+            <div class="c-skill"><span class="c-dot"></span>SPC & statistical process control</div>
+            <div class="c-skill"><span class="c-dot"></span>Supplier process auditing</div>
+          </div>
+          <div class="c-cert-list">
+            <span class="c-cert">BEng Manufacturing</span>
+            <span class="c-cert">APQP Trained</span>
+            <span class="c-cert">Lean Yellow Belt</span>
+          </div>
+        </div>
+        <div class="c-col">
+          <div class="c-col-label">Industry Background</div>
+          <div class="c-ind-list">
+            <span class="c-ind">Powertrain Manufacturing</span>
+            <span class="c-ind">Precision Components</span>
+            <span class="c-ind">Defence</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SENIOR MANAGEMENT ACCOUNTANT -->
+  <div class="candidate-panel" id="tab-accountant">
+    <div class="c-card">
+      <div class="c-card-header">
+        <div class="c-id">MA-1047</div>
+        <div class="c-meta">
+          <div class="c-exp">10 YRS EXP.</div>
+          <div class="c-avail">● AVAILABLE NOW</div>
+        </div>
+      </div>
+      <div class="c-role">Senior Management Accountant · Northamptonshire</div>
+      <div class="c-body">
+        <div class="c-col">
+          <div class="c-col-label">Key Skills</div>
+          <div class="c-skill-list">
+            <div class="c-skill"><span class="c-dot"></span>Full management accounts production</div>
+            <div class="c-skill"><span class="c-dot"></span>Board-level financial reporting</div>
+            <div class="c-skill"><span class="c-dot"></span>Budgeting, forecasting & variance analysis</div>
+            <div class="c-skill"><span class="c-dot"></span>Project cost accounting & WIP</div>
+            <div class="c-skill"><span class="c-dot"></span>ERP systems (SAP / Oracle)</div>
+          </div>
+          <div class="c-cert-list">
+            <span class="c-cert">CIMA Qualified</span>
+            <span class="c-cert">SAP Proficient</span>
+            <span class="c-cert">Advanced Excel</span>
+          </div>
+        </div>
+        <div class="c-col">
+          <div class="c-col-label">Industry Background</div>
+          <div class="c-ind-list">
+            <span class="c-ind">Engineering & Manufacturing</span>
+            <span class="c-ind">Motorsport OEM</span>
+            <span class="c-ind">Aerospace</span>
+          </div>
+          <div style="margin-top:16px;">
+            <div class="c-col-label">Previous Environments</div>
+            <div class="c-skill-list">
+              <div class="c-skill"><span class="c-dot"></span>High performance automotive OEM</div>
+              <div class="c-skill"><span class="c-dot"></span>Precision engineering SME (£40m t/o)</div>
+              <div class="c-skill"><span class="c-dot"></span>Multi-site manufacturing group</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="c-card">
+      <div class="c-card-header">
+        <div class="c-id">MA-0882</div>
+        <div class="c-meta">
+          <div class="c-exp">8 YRS EXP.</div>
+          <div class="c-avail">● 1 MTH NOTICE</div>
+        </div>
+      </div>
+      <div class="c-role">Management Accountant (Senior) · East Midlands</div>
+      <div class="c-body">
+        <div class="c-col">
+          <div class="c-col-label">Key Skills</div>
+          <div class="c-skill-list">
+            <div class="c-skill"><span class="c-dot"></span>Month-end close & P&L ownership</div>
+            <div class="c-skill"><span class="c-dot"></span>Finance systems development & reporting</div>
+            <div class="c-skill"><span class="c-dot"></span>Cash flow management</div>
+            <div class="c-skill"><span class="c-dot"></span>Operational finance business partnering</div>
+          </div>
+          <div class="c-cert-list">
+            <span class="c-cert">ACCA Finalist</span>
+            <span class="c-cert">Power BI</span>
+            <span class="c-cert">Sage 200</span>
+          </div>
+        </div>
+        <div class="c-col">
+          <div class="c-col-label">Industry Background</div>
+          <div class="c-ind-list">
+            <span class="c-ind">Engineering SME</span>
+            <span class="c-ind">Manufacturing</span>
+            <span class="c-ind">Technology</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CNC SETTER OPERATOR -->
+  <div class="candidate-panel" id="tab-cnc-setter">
+    <div class="c-card">
+      <div class="c-card-header">
+        <div class="c-id">SE-7741</div>
+        <div class="c-meta">
+          <div class="c-exp">12 YRS EXP.</div>
+          <div class="c-avail">● AVAILABLE NOW</div>
+        </div>
+      </div>
+      <div class="c-role">CNC Setter Operator (Turning & Milling) · Northampton</div>
+      <div class="c-body">
+        <div class="c-col">
+          <div class="c-col-label">Key Skills</div>
+          <div class="c-skill-list">
+            <div class="c-skill"><span class="c-dot"></span>CNC turning & milling setup & operation</div>
+            <div class="c-skill"><span class="c-dot"></span>Fanuc & Mazak control experience</div>
+            <div class="c-skill"><span class="c-dot"></span>Offsets, tool changes & first-off inspection</div>
+            <div class="c-skill"><span class="c-dot"></span>Working to ±0.005mm tolerance</div>
+            <div class="c-skill"><span class="c-dot"></span>Program editing at machine</div>
+          </div>
+          <div class="c-cert-list">
+            <span class="c-cert">Engineering Apprenticeship</span>
+            <span class="c-cert">Fanuc Certified</span>
+            <span class="c-cert">CMM Inspection</span>
+          </div>
+        </div>
+        <div class="c-col">
+          <div class="c-col-label">Industry Background</div>
+          <div class="c-ind-list">
+            <span class="c-ind">Precision Engineering</span>
+            <span class="c-ind">Motorsport Components</span>
+            <span class="c-ind">Aerospace Machining</span>
+          </div>
+          <div style="margin-top:16px;">
+            <div class="c-col-label">Materials Experience</div>
+            <div class="c-skill-list">
+              <div class="c-skill"><span class="c-dot"></span>Titanium, Inconel, Super Duplex</div>
+              <div class="c-skill"><span class="c-dot"></span>Aluminium alloys & high-grade steels</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="c-card">
+      <div class="c-card-header">
+        <div class="c-id">SE-6603</div>
+        <div class="c-meta">
+          <div class="c-exp">8 YRS EXP.</div>
+          <div class="c-avail">● 2 WKS NOTICE</div>
+        </div>
+      </div>
+      <div class="c-role">CNC Setter Operator · East Midlands</div>
+      <div class="c-body">
+        <div class="c-col">
+          <div class="c-col-label">Key Skills</div>
+          <div class="c-skill-list">
+            <div class="c-skill"><span class="c-dot"></span>Multi-axis turning & milling</div>
+            <div class="c-skill"><span class="c-dot"></span>Heidenhain & Siemens controls</div>
+            <div class="c-skill"><span class="c-dot"></span>Batch & one-off precision work</div>
+            <div class="c-skill"><span class="c-dot"></span>SPC & in-process gauging</div>
+          </div>
+          <div class="c-cert-list">
+            <span class="c-cert">NVQ Level 3</span>
+            <span class="c-cert">Heidenhain TNC</span>
+          </div>
+        </div>
+        <div class="c-col">
+          <div class="c-col-label">Industry Background</div>
+          <div class="c-ind-list">
+            <span class="c-ind">Precision Subcontract</span>
+            <span class="c-ind">Defence Components</span>
+            <span class="c-ind">Medical Devices</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MANUFACTURING ENGINEER -->
+  <div class="candidate-panel" id="tab-mfg-eng">
+    <div class="c-card">
+      <div class="c-card-header">
+        <div class="c-id">SE-5028</div>
+        <div class="c-meta">
+          <div class="c-exp">9 YRS EXP.</div>
+          <div class="c-avail">● AVAILABLE NOW</div>
+        </div>
+      </div>
+      <div class="c-role">Manufacturing Engineer · Northampton</div>
+      <div class="c-body">
+        <div class="c-col">
+          <div class="c-col-label">Key Skills</div>
+          <div class="c-skill-list">
+            <div class="c-skill"><span class="c-dot"></span>DFM & manufacturing feasibility</div>
+            <div class="c-skill"><span class="c-dot"></span>CNC programming (CAM) & optimisation</div>
+            <div class="c-skill"><span class="c-dot"></span>Jig & fixture design</div>
+            <div class="c-skill"><span class="c-dot"></span>ECN & engineering change management</div>
+            <div class="c-skill"><span class="c-dot"></span>Continuous improvement (CI) projects</div>
+          </div>
+          <div class="c-cert-list">
+            <span class="c-cert">BEng Mechanical</span>
+            <span class="c-cert">Mastercam</span>
+            <span class="c-cert">Lean Practitioner</span>
+          </div>
+        </div>
+        <div class="c-col">
+          <div class="c-col-label">Industry Background</div>
+          <div class="c-ind-list">
+            <span class="c-ind">Motorsport</span>
+            <span class="c-ind">High Performance Auto</span>
+            <span class="c-ind">Precision Machining</span>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="c-card">
+      <div class="c-card-header">
+        <div class="c-id">SE-4417</div>
+        <div class="c-meta">
+          <div class="c-exp">6 YRS EXP.</div>
+          <div class="c-avail">● 1 MTH NOTICE</div>
+        </div>
+      </div>
+      <div class="c-role">Manufacturing Engineer · East Midlands</div>
+      <div class="c-body">
+        <div class="c-col">
+          <div class="c-col-label">Key Skills</div>
+          <div class="c-skill-list">
+            <div class="c-skill"><span class="c-dot"></span>Process documentation & SOPs</div>
+            <div class="c-skill"><span class="c-dot"></span>Root cause analysis & 8D</div>
+            <div class="c-skill"><span class="c-dot"></span>Capital equipment justification</div>
+            <div class="c-skill"><span class="c-dot"></span>Production support & floor-level problem solving</div>
+          </div>
+          <div class="c-cert-list">
+            <span class="c-cert">MEng</span>
+            <span class="c-cert">8D Problem Solving</span>
+          </div>
+        </div>
+        <div class="c-col">
+          <div class="c-col-label">Industry Background</div>
+          <div class="c-ind-list">
+            <span class="c-ind">Automotive OEM</span>
+            <span class="c-ind">Precision Manufacturing</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CNC MAINTENANCE TECHNICIAN -->
+  <div class="candidate-panel" id="tab-cnc-maint">
+    <div class="c-card">
+      <div class="c-card-header">
+        <div class="c-id">SE-8831</div>
+        <div class="c-meta">
+          <div class="c-exp">14 YRS EXP.</div>
+          <div class="c-avail">● AVAILABLE NOW</div>
+        </div>
+      </div>
+      <div class="c-role">CNC Maintenance Technician · Northampton</div>
+      <div class="c-body">
+        <div class="c-col">
+          <div class="c-col-label">Key Skills</div>
+          <div class="c-skill-list">
+            <div class="c-skill"><span class="c-dot"></span>CNC machine tool repair & maintenance</div>
+            <div class="c-skill"><span class="c-dot"></span>Fanuc, Siemens & Heidenhain CNC servicing</div>
+            <div class="c-skill"><span class="c-dot"></span>Ballbar testing & geometric calibration</div>
+            <div class="c-skill"><span class="c-dot"></span>Spindle & axis drive diagnostics</div>
+            <div class="c-skill"><span class="c-dot"></span>Planned preventative maintenance (PPM)</div>
+          </div>
+          <div class="c-cert-list">
+            <span class="c-cert">18th Edition</span>
+            <span class="c-cert">Fanuc Servo</span>
+            <span class="c-cert">Heidenhain Certified</span>
+            <span class="c-cert">IOSH MS</span>
+          </div>
+        </div>
+        <div class="c-col">
+          <div class="c-col-label">Industry Background</div>
+          <div class="c-ind-list">
+            <span class="c-ind">Machine Tool OEM</span>
+            <span class="c-ind">Precision Engineering</span>
+            <span class="c-ind">Motorsport</span>
+            <span class="c-ind">Aerospace</span>
+          </div>
+          <div style="margin-top:16px;">
+            <div class="c-col-label">Machine Brands</div>
+            <div class="c-skill-list">
+              <div class="c-skill"><span class="c-dot"></span>Mazak, DMG Mori, Okuma, Doosan</div>
+              <div class="c-skill"><span class="c-dot"></span>Bridgeport, Hurco, XYZ</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="c-card">
+      <div class="c-card-header">
+        <div class="c-id">SE-7290</div>
+        <div class="c-meta">
+          <div class="c-exp">9 YRS EXP.</div>
+          <div class="c-avail">● 2 WKS NOTICE</div>
+        </div>
+      </div>
+      <div class="c-role">CNC Maintenance Technician · Midlands</div>
+      <div class="c-body">
+        <div class="c-col">
+          <div class="c-col-label">Key Skills</div>
+          <div class="c-skill-list">
+            <div class="c-skill"><span class="c-dot"></span>Electrical & mechanical fault finding</div>
+            <div class="c-skill"><span class="c-dot"></span>Hydraulic & pneumatic systems</div>
+            <div class="c-skill"><span class="c-dot"></span>PLC diagnostics (Siemens S7)</div>
+            <div class="c-skill"><span class="c-dot"></span>Breakdown response & RCA</div>
+          </div>
+          <div class="c-cert-list">
+            <span class="c-cert">18th Edition</span>
+            <span class="c-cert">IPAF</span>
+            <span class="c-cert">Full UK Licence</span>
+          </div>
+        </div>
+        <div class="c-col">
+          <div class="c-col-label">Industry Background</div>
+          <div class="c-ind-list">
+            <span class="c-ind">Precision Machining</span>
+            <span class="c-ind">Automotive</span>
+            <span class="c-ind">Industrial OEM</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- HSE ADVISOR -->
+  <div class="candidate-panel" id="tab-hse">
+    <div class="c-card">
+      <div class="c-card-header">
+        <div class="c-id">MA-2203</div>
+        <div class="c-meta">
+          <div class="c-exp">8 YRS EXP.</div>
+          <div class="c-avail">● AVAILABLE NOW</div>
+        </div>
+      </div>
+      <div class="c-role">Health, Safety & Environment Advisor · Northampton</div>
+      <div class="c-body">
+        <div class="c-col">
+          <div class="c-col-label">Key Skills</div>
+          <div class="c-skill-list">
+            <div class="c-skill"><span class="c-dot"></span>ISO 45001 & 14001 management systems</div>
+            <div class="c-skill"><span class="c-dot"></span>Risk assessment & method statements</div>
+            <div class="c-skill"><span class="c-dot"></span>Incident investigation & RCA</div>
+            <div class="c-skill"><span class="c-dot"></span>Safety auditing & compliance monitoring</div>
+            <div class="c-skill"><span class="c-dot"></span>Induction & toolbox talk delivery</div>
+          </div>
+          <div class="c-cert-list">
+            <span class="c-cert">NEBOSH General Cert</span>
+            <span class="c-cert">IOSH Chartered</span>
+            <span class="c-cert">ISO 45001 Lead Auditor</span>
+          </div>
+        </div>
+        <div class="c-col">
+          <div class="c-col-label">Industry Background</div>
+          <div class="c-ind-list">
+            <span class="c-ind">Engineering & Manufacturing</span>
+            <span class="c-ind">Motorsport</span>
+            <span class="c-ind">Aerospace</span>
+          </div>
+          <div style="margin-top:16px;">
+            <div class="c-col-label">Previous Environments</div>
+            <div class="c-skill-list">
+              <div class="c-skill"><span class="c-dot"></span>High performance OEM facility</div>
+              <div class="c-skill"><span class="c-dot"></span>Multi-site precision manufacturing</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="c-card">
+      <div class="c-card-header">
+        <div class="c-id">MA-1876</div>
+        <div class="c-meta">
+          <div class="c-exp">5 YRS EXP.</div>
+          <div class="c-avail">● 1 MTH NOTICE</div>
+        </div>
+      </div>
+      <div class="c-role">HSE Advisor · East Midlands</div>
+      <div class="c-body">
+        <div class="c-col">
+          <div class="c-col-label">Key Skills</div>
+          <div class="c-skill-list">
+            <div class="c-skill"><span class="c-dot"></span>COSHH & chemical risk assessment</div>
+            <div class="c-skill"><span class="c-dot"></span>DSE, manual handling & ergonomics</div>
+            <div class="c-skill"><span class="c-dot"></span>Environmental compliance reporting</div>
+            <div class="c-skill"><span class="c-dot"></span>Contractor management & permits to work</div>
+          </div>
+          <div class="c-cert-list">
+            <span class="c-cert">NEBOSH General Cert</span>
+            <span class="c-cert">IOSH Managing Safely</span>
+            <span class="c-cert">COSHH Assessor</span>
+          </div>
+        </div>
+        <div class="c-col">
+          <div class="c-col-label">Industry Background</div>
+          <div class="c-ind-list">
+            <span class="c-ind">Manufacturing</span>
+            <span class="c-ind">Precision Engineering</span>
+            <span class="c-ind">Industrial</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- HARDWARE & FPGA ENGINEER -->
+  <div class="candidate-panel" id="tab-hardware">
+    <div class="c-card">
+      <div class="c-card-header">
+        <div class="c-id">SE-9102</div>
+        <div class="c-meta">
+          <div class="c-exp">10 YRS EXP.</div>
+          <div class="c-avail">● AVAILABLE NOW</div>
+        </div>
+      </div>
+      <div class="c-role">Hardware & FPGA Engineer · Cambridge / Cottenham</div>
+      <div class="c-body">
+        <div class="c-col">
+          <div class="c-col-label">Key Skills</div>
+          <div class="c-skill-list">
+            <div class="c-skill"><span class="c-dot"></span>FPGA design & verification (VHDL/Verilog)</div>
+            <div class="c-skill"><span class="c-dot"></span>PCB schematic & layout (Altium)</div>
+            <div class="c-skill"><span class="c-dot"></span>Embedded C firmware development</div>
+            <div class="c-skill"><span class="c-dot"></span>High-speed signal integrity analysis</div>
+            <div class="c-skill"><span class="c-dot"></span>Hardware bring-up & debug</div>
+          </div>
+          <div class="c-cert-list">
+            <span class="c-cert">MEng Electronic Eng</span>
+            <span class="c-cert">Xilinx Vivado</span>
+            <span class="c-cert">Altium Designer</span>
+          </div>
+        </div>
+        <div class="c-col">
+          <div class="c-col-label">Industry Background</div>
+          <div class="c-ind-list">
+            <span class="c-ind">Motorsport Electronics</span>
+            <span class="c-ind">Automotive ECU</span>
+            <span class="c-ind">Aerospace Avionics</span>
+            <span class="c-ind">Defence</span>
+          </div>
+          <div style="margin-top:16px;">
+            <div class="c-col-label">Technical Stack</div>
+            <div class="c-skill-list">
+              <div class="c-skill"><span class="c-dot"></span>FPGA: Xilinx, Intel/Altera</div>
+              <div class="c-skill"><span class="c-dot"></span>Protocols: CAN, Ethernet, SPI, I2C</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="c-card">
+      <div class="c-card-header">
+        <div class="c-id">SE-8847</div>
+        <div class="c-meta">
+          <div class="c-exp">7 YRS EXP.</div>
+          <div class="c-avail">● 1 MTH NOTICE</div>
+        </div>
+      </div>
+      <div class="c-role">Hardware Engineer · Cambridge Area</div>
+      <div class="c-body">
+        <div class="c-col">
+          <div class="c-col-label">Key Skills</div>
+          <div class="c-skill-list">
+            <div class="c-skill"><span class="c-dot"></span>Mixed-signal PCB design</div>
+            <div class="c-skill"><span class="c-dot"></span>Power electronics & DC-DC converters</div>
+            <div class="c-skill"><span class="c-dot"></span>EMC testing & compliance</div>
+            <div class="c-skill"><span class="c-dot"></span>Lab test & automated bench testing</div>
+          </div>
+          <div class="c-cert-list">
+            <span class="c-cert">BEng Electronic Eng</span>
+            <span class="c-cert">EMC Testing</span>
+            <span class="c-cert">LabVIEW</span>
+          </div>
+        </div>
+        <div class="c-col">
+          <div class="c-col-label">Industry Background</div>
+          <div class="c-ind-list">
+            <span class="c-ind">Automotive Electronics</span>
+            <span class="c-ind">EV & Hybrid</span>
+            <span class="c-ind">Motorsport</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SUB-ASSEMBLY TECHNICIAN -->
+  <div class="candidate-panel" id="tab-sub-assembly">
+    <div class="c-card">
+      <div class="c-card-header">
+        <div class="c-id">SE-3771</div>
+        <div class="c-meta">
+          <div class="c-exp">7 YRS EXP.</div>
+          <div class="c-avail">● AVAILABLE NOW</div>
+        </div>
+      </div>
+      <div class="c-role">Sub-Assembly Technician · Northampton</div>
+      <div class="c-body">
+        <div class="c-col">
+          <div class="c-col-label">Key Skills</div>
+          <div class="c-skill-list">
+            <div class="c-skill"><span class="c-dot"></span>Precision mechanical sub-assembly</div>
+            <div class="c-skill"><span class="c-dot"></span>Reading engineering drawings & work orders</div>
+            <div class="c-skill"><span class="c-dot"></span>Torque setting & calibrated tooling</div>
+            <div class="c-skill"><span class="c-dot"></span>First article inspection & QC sign-off</div>
+            <div class="c-skill"><span class="c-dot"></span>Clean room assembly procedures</div>
+          </div>
+          <div class="c-cert-list">
+            <span class="c-cert">NVQ Level 2 Eng</span>
+            <span class="c-cert">IOSH MS</span>
+            <span class="c-cert">Full UK Licence</span>
+          </div>
+        </div>
+        <div class="c-col">
+          <div class="c-col-label">Industry Background</div>
+          <div class="c-ind-list">
+            <span class="c-ind">Motorsport Assembly</span>
+            <span class="c-ind">Aerospace</span>
+            <span class="c-ind">Precision Manufacturing</span>
+          </div>
+          <div style="margin-top:16px;">
+            <div class="c-col-label">Sector Experience</div>
+            <div class="c-skill-list">
+              <div class="c-skill"><span class="c-dot"></span>Gearbox & drivetrain sub-assembly</div>
+              <div class="c-skill"><span class="c-dot"></span>Electronics harness & connector assembly</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="c-card">
+      <div class="c-card-header">
+        <div class="c-id">SE-2994</div>
+        <div class="c-meta">
+          <div class="c-exp">4 YRS EXP.</div>
+          <div class="c-avail">● 2 WKS NOTICE</div>
+        </div>
+      </div>
+      <div class="c-role">Assembly Technician · Northamptonshire</div>
+      <div class="c-body">
+        <div class="c-col">
+          <div class="c-col-label">Key Skills</div>
+          <div class="c-skill-list">
+            <div class="c-skill"><span class="c-dot"></span>Component preparation & kitting</div>
+            <div class="c-skill"><span class="c-dot"></span>Mechanical assembly to drawing</div>
+            <div class="c-skill"><span class="c-dot"></span>Leak testing & functional checks</div>
+            <div class="c-skill"><span class="c-dot"></span>5S & cell housekeeping standards</div>
+          </div>
+          <div class="c-cert-list">
+            <span class="c-cert">Engineering Apprenticeship</span>
+            <span class="c-cert">IOSH MS</span>
+          </div>
+        </div>
+        <div class="c-col">
+          <div class="c-col-label">Industry Background</div>
+          <div class="c-ind-list">
+            <span class="c-ind">Performance Automotive</span>
+            <span class="c-ind">Precision OEM</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div><!-- /candidates-area -->
+
+<!-- CLIENTS -->
+<div class="clients-section">
+  <div class="clients-label">Businesses We Work With</div>
+  <div class="clients-row">
+    <span class="c-chip hl">Xtrac</span>
+    <span class="c-chip hl">Ricardo</span>
+    <span class="c-chip hl">Vision Engineering</span>
+    <span class="c-chip hl">Avon Dynamic</span>
+    <span class="c-chip hl">Celtic Anglian Water</span>
+    <span class="c-chip hl">Adsyst Automation</span>
+    <span class="c-chip">Motorsport OEM</span>
+    <span class="c-chip">Precision Manufacturing</span>
+    <span class="c-chip">Aerospace & Defence</span>
+    <span class="c-chip">High Performance Automotive</span>
+  </div>
+</div>
+
+<!-- CONTACT FOOTER -->
+<div class="contact-footer">
+  <div class="cf-left">
+    <div class="cf-eyebrow">Partner With Us</div>
+    <div class="cf-name">Steve<br>Brauner</div>
+    <div class="cf-title">Director — Syntech Recruitment</div>
+    <div class="cf-links">
+      <a class="cf-link" href="mailto:stephen@syntechrecruitment.co.uk">
+        <span class="cf-link-dot"></span>
+        stephen@syntechrecruitment.co.uk
+      </a>
+      <a class="cf-link" href="https://syntechrecruitment.co.uk" target="_blank">
+        <span class="cf-link-dot"></span>
+        syntechrecruitment.co.uk
+      </a>
+    </div>
+  </div>
+  <div class="cf-right">
+    <div>
+      <div class="cf-eyebrow" style="margin-bottom:12px;">Sectors We Place Into</div>
+      <div class="cf-sectors">
+        <span class="cf-sector">Motorsport</span>
+        <span class="cf-sector">Automotive</span>
+        <span class="cf-sector">Aerospace</span>
+        <span class="cf-sector">Precision Mfg</span>
+        <span class="cf-sector">Electronics</span>
+        <span class="cf-sector">Finance & HSE</span>
+      </div>
+    </div>
+    <div class="cf-ref">SYN-CSW-2026-01 · syntechrecruitment.co.uk</div>
+  </div>
+</div>
+
+<script>
+  function showTab(tabId) {
+    // Hide all panels
+    document.querySelectorAll('.candidate-panel').forEach(p => p.classList.remove('active'));
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+
+    // Show selected
+    document.getElementById('tab-' + tabId).classList.add('active');
+
+    // Activate button
+    event.target.classList.add('active');
+  }
+</script>
+
+</body>
+</html>
